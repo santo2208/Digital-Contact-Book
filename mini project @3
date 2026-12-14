@@ -1,0 +1,113 @@
+
+kontak = {}
+
+# Menu tetap menggunakan Tuple
+MENU = ("1", "2", "3", "4", "5")
+
+
+def tambah_kontak():
+    print("\n=== TAMBAH KONTAK ===")
+
+    nama = input("Nama: ").strip()
+    nomor = input("Nomor: ").strip()
+    email = input("Email: ").strip()
+
+    if not nama or not nomor or not email:
+        print("Semua data wajib diisi!")
+        return
+
+    if nama.casefold() in (n.casefold() for n in kontak):
+        print("Nama sudah terdaftar!")
+        return
+
+    # Set untuk mengecek nomor duplikat
+    nomor_terdaftar = {
+        data["nomor"] for data in kontak.values()
+    }
+
+    if nomor in nomor_terdaftar:
+        print("Nomor sudah digunakan!")
+        return
+
+    kontak[nama] = {
+        "nomor": nomor,
+        "email": email
+    }
+
+    print("Kontak berhasil ditambahkan!")
+
+
+def cari_kontak():
+    print("\n=== CARI KONTAK ===")
+
+    cari = input("Masukkan nama: ").strip()
+
+    # Mencari nama tanpa membedakan huruf besar/kecil
+    for nama, data in kontak.items():
+        if nama.casefold() == cari.casefold():
+            print("\nKontak ditemukan!")
+            print("Nama:", nama)
+            print("Nomor:", data["nomor"])
+            print("Email:", data["email"])
+            return
+
+    print("Kontak tidak ditemukan!")
+
+
+def hapus_kontak():
+    print("\n=== HAPUS KONTAK ===")
+
+    hapus = input("Masukkan nama: ").strip()
+
+    for nama in list(kontak.keys()):
+        if nama.casefold() == hapus.casefold():
+            del kontak[nama]
+            print("Kontak berhasil dihapus!")
+            return
+
+    print("Kontak tidak ditemukan!")
+
+
+def tampilkan_kontak():
+    print("\n=== DAFTAR KONTAK ===")
+
+    if not kontak:
+        print("Belum ada kontak!")
+        return
+
+    # List untuk menampung nama yang sudah diurutkan
+    daftar_nama = sorted(kontak.keys(), key=str.casefold)
+
+    for nomor, nama in enumerate(daftar_nama, start=1):
+        data = kontak[nama]
+
+        print(f"\nKontak {nomor}")
+        print("Nama:", nama)
+        print("Nomor:", data["nomor"])
+        print("Email:", data["email"])
+
+
+# PROGRAM UTAMA
+while True:
+    print("\n===== DIGITAL CONTACT BOOK =====")
+    print("1. Tambah kontak")
+    print("2. Cari kontak")
+    print("3. Hapus kontak")
+    print("4. Tampilkan semua kontak")
+    print("5. Keluar")
+
+    pilihan = input("Pilih menu (1-5): ").strip()
+
+    if pilihan not in MENU:
+        print("Pilihan tidak valid!")
+    elif pilihan == "1":
+        tambah_kontak()
+    elif pilihan == "2":
+        cari_kontak()
+    elif pilihan == "3":
+        hapus_kontak()
+    elif pilihan == "4":
+        tampilkan_kontak()
+    elif pilihan == "5":
+        print("Terima kasih sudah menggunakan Digital Contact Book!")
+        break
