@@ -26,7 +26,7 @@ This project uses Python and several data structures:
 2. Clone this repository:
 
    ```bash
-   git clone YOUR_REPOSITORY_URL
+   git clone https://github.com/santo2208/Digital-Contact-Book.git
    ```
 
 3. Open the project folder.
